@@ -1,0 +1,29 @@
+README.md
+  s_37ae0ea43cf032::t_8f87b78c9bfc5d 72-74
+plugins/devkit/.claude-plugin/plugin.json
+  s_37ae0ea43cf032::t_253fb9d6db771f 3
+plugins/devkit/hooks/devkit-context.md
+  s_37ae0ea43cf032::t_a5a4f4c23bf774 27-28
+plugins/devkit/hooks/jev.py
+  s_37ae0ea43cf032::t_c5a8ebe885d5e6 58-60
+plugins/devkit/skills/ask-codex/SKILL.md
+  s_37ae0ea43cf032::t_e47d19e0c23b14 30-31
+tests/test_jev.py
+  s_37ae0ea43cf032::t_2c520b0a548b8c 18-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6b94c721e8163b86d0c0e66a86f47872bcd5316b",
+  "prompts": {},
+  "sessions": {
+    "s_37ae0ea43cf032": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "a6dc9063-bdd4-4504-aeb9-4daef269aec4",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Andrii Medvediev <andriime@ext.inditex.com>"
+    }
+  }
+}
