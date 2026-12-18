@@ -1,0 +1,33 @@
+plugins/devkit/hooks/session_start.py
+  s_5110db8dcd31b4::t_b90aac10115b57 11,48
+tests/test_package.py
+  s_5110db8dcd31b4::t_a82e1bd4cc759a 19
+tests/test_rexctx.py
+  s_92c08439e8c379::t_62f5e99338e2e2 1-57
+tests/test_session_start.py
+  s_5110db8dcd31b4::t_52aa39c7e2bf0a 24,47-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9aee0a28cb1c4b045696e687d7da884593b99a4f",
+  "prompts": {},
+  "sessions": {
+    "s_5110db8dcd31b4": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3d0cfae5-2b33-4a22-a8b3-5c38c53b60fc",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Andrii Medvediev <andriime@ext.inditex.com>"
+    },
+    "s_92c08439e8c379": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "f2ba10de-c188-4385-bc29-ce1a0f8919f3",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Andrii Medvediev <andriime@ext.inditex.com>"
+    }
+  }
+}
