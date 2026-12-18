@@ -1,0 +1,21 @@
+plugins/devkit/hooks/rexctx.py
+  s_92c08439e8c379::t_8001fca82b2eaf 1,13-15,19,22-25
+tests/test_rexctx.py
+  s_92c08439e8c379::t_d29d039e54d250 38-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7edabf6026613247ce45e26ceeccd3a762292962",
+  "prompts": {},
+  "sessions": {
+    "s_92c08439e8c379": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "f2ba10de-c188-4385-bc29-ce1a0f8919f3",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Andrii Medvediev <andriime@ext.inditex.com>"
+    }
+  }
+}
