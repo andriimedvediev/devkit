@@ -1,0 +1,23 @@
+plugins/devkit/skills/ask-codex/SKILL.md
+  s_92c08439e8c379::t_e38576f95a4106 40-52
+plugins/devkit/skills/rex/SKILL.md
+  s_92c08439e8c379::t_be622a9fd18e86 1-74
+tests/test_skills.py
+  s_92c08439e8c379::t_ea84396acd3b00 12,24-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d30d3b47361fc1e8ee6faba14b213f7edd264774",
+  "prompts": {},
+  "sessions": {
+    "s_92c08439e8c379": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "f2ba10de-c188-4385-bc29-ce1a0f8919f3",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Andrii Medvediev <andriime@ext.inditex.com>"
+    }
+  }
+}
