@@ -20,7 +20,9 @@ JSON_FILES = (
 # section filter and devkit-rex-run path in session_start.py (354 -> 381).
 # 2026-12-18: 385 -> 470 for Jev with context: message kinds (question text is data),
 # transcript reading, issue inbox, pasted-text filter, status file and its notes (381 -> 470).
-MAX_HOOK_LINES = 470
+# 2026-12-18: 470 -> 490 for reading the Copilot CLI session events (events.jsonl) as the
+# transcript; the hook output now reaches the agent in Copilot CLI too.
+MAX_HOOK_LINES = 490
 
 
 def load(path):

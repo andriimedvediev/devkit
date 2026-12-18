@@ -107,10 +107,31 @@ class JevTest(unittest.TestCase):
     def test_happy_prints_nothing(self):
         self.assertEqual(self.run_handle(kind("instruction")), "")
 
-    def test_copilot_prints_nothing(self):
-        # Copilot CLI drops the output of command userPromptSubmitted hooks.
-        self.assertEqual(self.run_handle(UNHAPPY, copilot=True), "")
+    def test_copilot_tells_agent_now(self):
+        # Copilot CLI 1.0.128 adds the flat additionalContext of this hook to the prompt.
+        out = json.loads(self.run_handle(UNHAPPY, copilot=True))
+        self.assertIn("learn", out["additionalContext"])
         self.assertEqual(len(self.records()), 1)
+
+    def copilot_events(self, sid, *texts):
+        folder = os.path.join(self.fb, "session-state", sid)
+        os.makedirs(folder)
+        with open(os.path.join(folder, "events.jsonl"), "w") as f:
+            for t in texts:
+                f.write(json.dumps({"type": "assistant.message", "data": {"content": t}}) + "\n")
+                f.write(json.dumps({"type": "assistant.message", "data": {
+                    "content": "", "toolRequests": [{"name": "bash"}]}}) + "\n")
+
+    def test_copilot_state_from_session_events(self):
+        self.copilot_events("abc-123", "old", "Option A or B? I recommend A.")
+        with mock.patch.dict(os.environ, {"COPILOT_HOME": self.fb}), \
+                mock.patch.object(jev, "ask_jev", return_value=kind("design_feedback")) as ask:
+            jev.handle({"prompt": "no, B", "cwd": "/x", "session_id": "abc-123"})
+        self.assertEqual(ask.call_args[0][0]["agent_last_message"], "Option A or B? I recommend A.")
+
+    def test_session_id_cannot_leave_session_state(self):
+        with mock.patch.dict(os.environ, {"COPILOT_HOME": self.fb}):
+            self.assertEqual(jev.transcript_path({"session_id": "../../etc"}), "")
 
     # ---- context, kinds, inbox, status (2026-12-18) ----
 

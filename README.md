@@ -8,12 +8,11 @@ execute, review). devkit adds only:
 - a store outside the repository (`~/.devkit/projects/<host>/<owner>/<repo>/`) for specs,
   plans, backlog and project rules;
 - model and concurrency rules for subagents;
-- a Jev hook that reads each prompt together with the agent's last message (Claude Code) and
+- a Jev hook that reads each prompt together with the agent's last message and
   sorts it: a **correction** of the agent becomes a record that the `learn` skill turns into
   a rule; **design feedback** (disagreeing in a brainstorm) is not recorded; an **issue**
-  (a bug you report) goes to the project's backlog inbox; pasted text is not judged. In
-  Claude Code the hook tells the agent in the same turn (Copilot CLI drops the output of
-  this hook, so there the reminders come at the next session start);
+  (a bug you report) goes to the project's backlog inbox; pasted text is not judged. The
+  hook tells the agent in the same turn, in Claude Code and in Copilot CLI;
 - the skills `ask-codex` and `backlog`;
 - [Rex](https://www.superlogical.com/rex/docs) support: in a Rex terminal, `ask-codex`
   and CI watches run in a split pane below the agent (a tab if a split is already open),

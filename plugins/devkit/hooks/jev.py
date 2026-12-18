@@ -102,6 +102,25 @@ def parse_strength(ans) -> tuple:
     return STRENGTH_LEVELS[level], round(score, 3)
 
 
+def _texts(entry: dict) -> list:
+    """Agent text of a Claude Code (assistant) or Copilot CLI (assistant.message) entry."""
+    if entry.get("type") == "assistant.message":
+        return [entry["data"]["content"]] if str(entry["data"].get("content")).strip() else []
+    blocks = entry["message"]["content"] if entry.get("type") == "assistant" else []
+    return [b["text"] for b in blocks if b.get("type") == "text" and b.get("text")]
+
+
+def transcript_path(event: dict) -> str:
+    """Claude Code sends the path; Copilot CLI does not, but keeps events.jsonl per session."""
+    if event.get("transcript_path"):
+        return str(event["transcript_path"])
+    sid = str(event.get("session_id") or event.get("sessionId") or "")
+    if not re.fullmatch(r"[\w-]+", sid):
+        return ""
+    home = os.environ.get("COPILOT_HOME") or os.path.expanduser("~/.copilot")
+    return os.path.join(home, "session-state", sid, "events.jsonl")
+
+
 def last_agent_message(path: str) -> str:
     """The end of the last text the agent wrote in the transcript, secrets removed."""
     try:
@@ -113,8 +132,7 @@ def last_agent_message(path: str) -> str:
     for line in reversed(lines):
         try:
             entry = json.loads(line)
-            blocks = entry["message"]["content"] if entry.get("type") == "assistant" else []
-            texts = [b["text"] for b in blocks if b.get("type") == "text" and b.get("text")]
+            texts = _texts(entry)
         except Exception:
             continue
         if texts:
@@ -200,7 +218,7 @@ def act(event: dict, clean: str, agent: str, answers: dict, harness: str) -> Non
             _append(inbox, {"ts": ts, "cwd": cwd, "prompt": clean, "harness": harness,
                             "p": round(float(probs["issue"]), 3)})
         notice = ISSUE % (" (saved in %s)" % inbox if inbox else "")
-    if notice and harness == "claude":  # Copilot CLI drops the output of this hook
+    if notice:
         print(json.dumps(lib.context_json(notice, harness, "UserPromptSubmit")))
 
 
@@ -218,7 +236,7 @@ def handle(event: dict) -> None:
         if not own.replace("[pasted text]", "").strip():  # only pasted text: not the user's words
             return
         clean = lib.redact_secrets(own)[:MAX_CHARS]
-        agent = last_agent_message(event.get("transcript_path") or "")
+        agent = last_agent_message(transcript_path(event))
         state = {"agent_last_message": agent, "user_message": clean} if agent else \
             {"user_message": clean}
         try:

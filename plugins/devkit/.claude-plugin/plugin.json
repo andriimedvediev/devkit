@@ -1,6 +1,6 @@
 {
   "name": "devkit",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "description": "Thin personal layer on top of superpowers for Claude Code and Copilot CLI.",
   "author": { "name": "andmev" },
   "repository": "https://github.com/andmev/devkit",
