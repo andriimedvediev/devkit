@@ -1,0 +1,25 @@
+README.md
+  s_92c08439e8c379::t_9f74729c67875d 15-18
+plugins/devkit/.claude-plugin/plugin.json
+  s_92c08439e8c379::t_111aeac74d8b64 3
+plugins/devkit/hooks/devkit-context.md
+  s_92c08439e8c379::t_6ec6831afd1192 28-37
+tests/test_session_start.py
+  s_92c08439e8c379::t_8e741f9b8db0d0 47-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0660e872572d79959fa842f4641d0832c56aa7c2",
+  "prompts": {},
+  "sessions": {
+    "s_92c08439e8c379": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "f2ba10de-c188-4385-bc29-ce1a0f8919f3",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Andrii Medvediev <andriime@ext.inditex.com>"
+    }
+  }
+}
